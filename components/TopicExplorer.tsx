@@ -123,24 +123,20 @@ export default function TopicExplorer({ posts, locale, limit = 8, compact = fals
                 aria-pressed={topic === tag}
                 onClick={() => { setTopic(topic === tag ? null : tag); reset(); }}
               >
-                {tag} <span className={styles.chipN}>{n}</span>
+                {tag}{!dense && <span className={styles.chipN}> {n}</span>}
               </button>
             ))}
           </div>
-          {levelsPresent.length > 0 && (
-            <div className={styles.chips} role="group" aria-label={tLevel('label')}>
-              {levelsPresent.map(l => (
-                <button
-                  key={l}
-                  type="button"
-                  className={styles.chip}
-                  aria-pressed={level === l}
-                  onClick={() => { setLevel(level === l ? null : l); reset(); }}
-                >
-                  {tLevel(l)}
-                </button>
-              ))}
-            </div>
+          {!dense && levelsPresent.length > 0 && (
+            <select
+              className={styles.levelSelect}
+              value={level ?? ''}
+              aria-label={tLevel('label')}
+              onChange={e => { setLevel((e.target.value || null) as Level | null); reset(); }}
+            >
+              <option value="">{tLevel('label')}</option>
+              {levelsPresent.map(l => <option key={l} value={l}>{tLevel(l)}</option>)}
+            </select>
           )}
         </div>
 
