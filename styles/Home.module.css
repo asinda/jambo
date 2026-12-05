@@ -151,3 +151,6 @@
 .explorerTitle { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.02em; text-transform: none; color: var(--text-heading); }
 .rowLink:hover, .rowLink:focus-visible { background: var(--bg-hover); }
 .rowTitle { font-family: var(--font-body); }
+
+.levelSelect { font: inherit; font-family: var(--font-body); font-size: 0.85rem; min-height: 36px; padding: 0 0.7rem; color: var(--text-heading); background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.levelSelect:focus-visible { border-color: var(--signal); outline: none; }
