@@ -1,0 +1,31 @@
+.frame { margin: 2rem 0; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); overflow: hidden; }
+.frameTitle { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); }
+.frameBody { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.frameScene { min-width: 0; border-right: 1px solid var(--border); }
+.framePanel { padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; }
+@media (max-width: 720px) { .frameBody { grid-template-columns: 1fr; } .frameScene { border-right: 0; border-bottom: 1px solid var(--border); } }
+
+.sceneWrap { display: flex; flex-direction: column; }
+.stage { perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; overflow: hidden; background: radial-gradient(circle at 50% 60%, var(--bg-hover), transparent 70%); }
+.stage:active { cursor: grabbing; }
+.stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.world { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.cuboid { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transition: transform 0.35s ease; }
+.face { position: absolute; display: grid; place-items: center; font-style: normal; font-family: var(--font-mono); font-size: 0.62rem; color: #fff; text-align: center; border: 1px solid rgba(255, 255, 255, 0.25); backface-visibility: visible; transition: height 0.3s ease, background 0.3s ease; }
+.sceneBar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+.sceneBar button { font: inherit; color: var(--accent); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.5rem; cursor: pointer; }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; color: var(--text-heading); }
+.field span { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; }
+.field input[type='range'] { width: 100%; accent-color: var(--accent); }
+.toggle { display: flex; gap: 0.5rem; align-items: center; color: var(--text-heading); cursor: pointer; }
+.btnRow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.btn { font: inherit; font-size: 0.8rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text-heading); cursor: pointer; }
+.btn[aria-pressed='true'], .btn:hover { border-color: var(--accent); color: var(--accent); }
+.status { font-family: var(--font-mono); font-size: 0.78rem; padding: 0.6rem 0.7rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--text-heading); }
+.status[data-tone='bad'] { border-color: var(--accent-red); color: var(--accent-red); }
+.status[data-tone='good'] { border-color: var(--accent-green); color: var(--accent-green); }
+.tip { margin: 0; color: var(--text-muted); line-height: 1.5; }
+.tip::before { content: '✓ '; color: var(--accent-green); }
+
+@media (prefers-reduced-motion: reduce) { .cuboid, .face { transition: none; } }

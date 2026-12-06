@@ -94,7 +94,69 @@
     "subtitle": "Analyses et guides sur l'IA, l'architecture, l'automatisation, Kubernetes et la fiabilité.",
     "back": "← Retour au blog",
     "backAll": "← Tous les articles",
-    "readTime": "min de lecture"
+    "readTime": "min de lecture",
+    "tabsLabel": "Thématiques",
+    "sections": {
+      "devops": {
+        "name": "DevOps",
+        "desc": "Le cycle de livraison : CI/CD, GitOps, automatisation. Parcourez la boucle ci-dessous."
+      },
+      "ai": {
+        "name": "IA",
+        "desc": "LLM, agents et architectures IA : ce qui tient en production, hors des démos."
+      },
+      "observabilite": {
+        "name": "Observabilité",
+        "desc": "Métriques, logs, traces et alertes : voir ce qui se passe avant que les utilisateurs ne le disent."
+      },
+      "infra": {
+        "name": "Infra",
+        "desc": "Bases de données, IaC, fiabilité et incidents : les fondations qui doivent tenir."
+      },
+      "conteneurisation": {
+        "name": "Conteneurisation",
+        "desc": "Docker et Kubernetes : déployer, diagnostiquer et exploiter des conteneurs."
+      }
+    },
+    "loop": {
+      "title": "La boucle DevOps, étape par étape",
+      "lead": "Du plan à la supervision, puis retour au plan : chaque étape renvoie vers les articles qui la traitent. Chaque article n'apparaît qu'à un seul endroit.",
+      "here": "Articles ci-dessous",
+      "stages": {
+        "plan": {
+          "name": "Plan",
+          "desc": "Cadrer, prioriser, décider l'architecture."
+        },
+        "code": {
+          "name": "Code",
+          "desc": "Écrire, relire, versionner (Git, revues, IaC)."
+        },
+        "build": {
+          "name": "Build",
+          "desc": "Compiler, empaqueter, produire des artefacts reproductibles."
+        },
+        "test": {
+          "name": "Test",
+          "desc": "Tests, analyses de sécurité, contrôle qualité automatisé."
+        },
+        "release": {
+          "name": "Release",
+          "desc": "Versionner et promouvoir une version, avec traçabilité."
+        },
+        "deploy": {
+          "name": "Deploy",
+          "desc": "Déployer en conteneurs, de façon progressive et réversible."
+        },
+        "operate": {
+          "name": "Operate",
+          "desc": "Exploiter : bases de données, infrastructure, incidents."
+        },
+        "monitor": {
+          "name": "Monitor",
+          "desc": "Mesurer, alerter, apprendre, et reboucler sur le plan."
+        }
+      }
+    }
   },
   "courses": {
     "title": "Cours",
