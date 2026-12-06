@@ -17,6 +17,8 @@ import FollowPrompt from '../../../../components/FollowPrompt';
 import Cover from '../../../../components/Cover';
 import { HistoryTracker, SaveButton, ShareBar, BackToTop } from '../../../../components/ArticleTools';
 import { applyCallouts } from '../../../../lib/callouts';
+import { splitViz } from '../../../../lib/viz';
+import ArticleViz from '../../../../components/viz/ArticleViz';
 import edit from '../../../../styles/Editorial.module.css';
 import { SITE_URL } from '../../../../lib/site';
 import styles from '../../../../styles/Post.module.css';
@@ -151,11 +153,13 @@ export default async function BlogPost(
             </div>
           </header>
 
-          <div
-            id="post-content"
-            className={styles.content}
-            dangerouslySetInnerHTML={{ __html: contentHtml }}
-          />
+          <div id="post-content" className={styles.content}>
+            {splitViz(contentHtml).map((c, i) =>
+              c.type === 'viz'
+                ? <ArticleViz key={i} name={c.name} locale={locale} />
+                : <div key={i} style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: c.html }} />,
+            )}
+          </div>
 
           <div className={edit.shareRow}><ShareBar url={articleUrl} title={displayTitle} /></div>
           <AuthorBox locale={locale} />

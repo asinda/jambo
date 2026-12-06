@@ -1,0 +1,2 @@
+.sliders { display: flex; flex-direction: column; gap: 0.55rem; }
+.sliders > label { gap: 0.15rem; }

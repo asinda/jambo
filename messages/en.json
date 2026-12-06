@@ -94,7 +94,69 @@
     "subtitle": "Analyses and guides on AI, architecture, automation, Kubernetes and reliability.",
     "back": "← Back to blog",
     "backAll": "← All posts",
-    "readTime": "min read"
+    "readTime": "min read",
+    "tabsLabel": "Topics",
+    "sections": {
+      "devops": {
+        "name": "DevOps",
+        "desc": "The delivery cycle: CI/CD, GitOps, automation. Walk the loop below."
+      },
+      "ai": {
+        "name": "AI",
+        "desc": "LLMs, agents and AI architectures: what holds up in production, beyond the demos."
+      },
+      "observabilite": {
+        "name": "Observability",
+        "desc": "Metrics, logs, traces and alerts: see what is happening before users tell you."
+      },
+      "infra": {
+        "name": "Infra",
+        "desc": "Databases, IaC, reliability and incidents: the foundations that must hold."
+      },
+      "conteneurisation": {
+        "name": "Containers",
+        "desc": "Docker and Kubernetes: deploy, diagnose and operate containers."
+      }
+    },
+    "loop": {
+      "title": "The DevOps loop, step by step",
+      "lead": "From plan to monitoring and back to plan: each step points to the articles that cover it. Each article appears in one place only.",
+      "here": "Articles below",
+      "stages": {
+        "plan": {
+          "name": "Plan",
+          "desc": "Scope, prioritise, decide the architecture."
+        },
+        "code": {
+          "name": "Code",
+          "desc": "Write, review, version (Git, reviews, IaC)."
+        },
+        "build": {
+          "name": "Build",
+          "desc": "Compile, package, produce reproducible artifacts."
+        },
+        "test": {
+          "name": "Test",
+          "desc": "Tests, security scans, automated quality gates."
+        },
+        "release": {
+          "name": "Release",
+          "desc": "Version and promote a release, with traceability."
+        },
+        "deploy": {
+          "name": "Deploy",
+          "desc": "Deploy in containers, progressively and reversibly."
+        },
+        "operate": {
+          "name": "Operate",
+          "desc": "Run it: databases, infrastructure, incidents."
+        },
+        "monitor": {
+          "name": "Monitor",
+          "desc": "Measure, alert, learn, and loop back to plan."
+        }
+      }
+    }
   },
   "courses": {
     "title": "Courses",

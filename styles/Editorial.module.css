@@ -362,3 +362,29 @@
 :global(html[data-theme='dark']) .planCover { background: #14171d; }
 @media (prefers-color-scheme: dark) { :global(html:not([data-theme='light'])) .planCover { background: #14171d; } }
 
+
+/* Onglets par type de document (blog) */
+.docTabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 1.25rem; border-bottom: 1px solid var(--border); }
+.docTab { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.6rem 1rem; margin-bottom: -1px; font-weight: 600; color: var(--text-muted); text-decoration: none; border: 1px solid transparent; border-bottom: 0; border-radius: var(--r) var(--r) 0 0; }
+.docTab:hover { color: var(--text-heading); }
+.docTab[aria-current='page'] { color: var(--text-heading); background: var(--bg-card); border-color: var(--border); }
+.docTab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.docTabN { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.docDesc { margin: 0 0 1.5rem; color: var(--text-muted); max-width: 44rem; }
+
+/* Boucle DevOps (onglet DevOps du blog) */
+.loopBox { margin: 0 0 2rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); }
+.loopTitle { margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--text-heading); }
+.loopLead { margin: 0 0 0.75rem; color: var(--text-muted); max-width: 44rem; }
+.loopSvg { width: 100%; max-width: 34rem; height: auto; display: block; margin: 0 auto 1rem; }
+.loopPath { fill: none; stroke: var(--border); stroke-width: 3; }
+.loopNode circle { fill: var(--accent); }
+.loopNode[data-ext='true'] circle { fill: var(--accent-green); }
+.loopNode text { fill: var(--on-signal); font: 600 9px var(--font-mono); }
+.loopSteps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.loopSteps li { counter-increment: s; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; }
+.loopSteps li b::before { content: counter(s) '. '; color: var(--accent); font-family: var(--font-mono); }
+.loopSteps li b { color: var(--text-heading); }
+.loopSteps li span { color: var(--text-muted); }
+.loopSteps li em { font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
+.loopSteps li a { font-size: 0.82rem; color: var(--accent); }
