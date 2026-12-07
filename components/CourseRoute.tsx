@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import styles from '../styles/Route.module.css';
 
@@ -14,6 +15,7 @@ export interface RouteCourse { slug: string; title: string; lessons: number; des
 export default function CourseRoute({ courses, locale }: { courses: RouteCourse[]; locale: string }) {
   const t = useTranslations('route');
   const [active, setActive] = useState(0);
+  const router = useRouter();
   const n = courses.length;
   if (n === 0) return null;
 
@@ -42,7 +44,8 @@ export default function CourseRoute({ courses, locale }: { courses: RouteCourse[
             data-on={i === active ? 'true' : undefined}
             transform={`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`}
             onMouseEnter={() => setActive(i)}
-            onClick={() => setActive(i)}
+            onClick={() => router.push(`/${locale}/cours/${courses[i].slug}`)}
+            style={{ cursor: 'pointer' }}
           >
             <circle r={i === active ? 14 : 10} />
             <text className={styles.step} y="4" textAnchor="middle">{i + 1}</text>

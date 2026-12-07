@@ -20,9 +20,9 @@
   --on-signal: #ffffff;
   --accent-green: #12794d;
   --accent-purple: #6b46c1;
-  --accent-orange: #b45309;
+  --accent-orange: #a16207;
   --accent-yellow: #2b4cff;
-  --accent-red: #c2410c;
+  --accent-red: #c2352b;
   --l-k8s: #2b4cff;
   --font-display: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
   --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,8 +46,10 @@
   --signal: #7b90ff;
   --on-signal: #0a0f1d;
   --accent-green: #43e08a;
-  --accent-red: #ff8a66;
+  --accent-red: #ff7b72;
   --accent-yellow: #8fa3ff;
+  --accent-purple: #b79cff;
+  --accent-orange: #f2b84b;
   --l-k8s: #8fa3ff;
   background: var(--bg);
   color: var(--text);
@@ -70,8 +72,10 @@
     --signal: #7b90ff;
     --on-signal: #0a0f1d;
     --accent-green: #43e08a;
-    --accent-red: #ff8a66;
+    --accent-red: #ff7b72;
     --accent-yellow: #8fa3ff;
+    --accent-purple: #b79cff;
+    --accent-orange: #f2b84b;
     --l-k8s: #8fa3ff;
   }
 }

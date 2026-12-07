@@ -1,12 +1,12 @@
 .frame { margin: 2rem 0; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); overflow: hidden; }
 .frameTitle { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); }
 .frameBody { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-.frameScene { min-width: 0; border-right: 1px solid var(--border); }
+.frameScene { min-width: 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
 .framePanel { padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; }
 @media (max-width: 720px) { .frameBody { grid-template-columns: 1fr; } .frameScene { border-right: 0; border-bottom: 1px solid var(--border); } }
 
-.sceneWrap { display: flex; flex-direction: column; }
-.stage { perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; overflow: hidden; background: radial-gradient(circle at 50% 60%, var(--bg-hover), transparent 70%); }
+.sceneWrap { display: flex; flex-direction: column; flex: 1; }
+.stage { flex: 1; perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; overflow: hidden; background: radial-gradient(circle at 50% 60%, var(--bg-hover), transparent 70%); }
 .stage:active { cursor: grabbing; }
 .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .world { position: relative; width: 0; height: 0; transform-style: preserve-3d; }

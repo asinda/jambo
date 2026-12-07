@@ -24,3 +24,12 @@
 @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
 
 .ticks { fill: none; stroke: var(--cv-line); stroke-width: 1.3; opacity: 0.45; }
+
+.labels text { fill: var(--cv-line); font: 600 9px ui-monospace, 'JetBrains Mono', monospace; letter-spacing: 0.04em; stroke: none; opacity: 0.85; }
+.accentLine { stroke-dasharray: 7 6; animation: coverFlow 2.4s linear infinite; }
+.accentFill { transform-box: fill-box; transform-origin: center; animation: coverPulse 2.8s ease-in-out infinite; }
+:global(a:hover) .art rect, :global(a:hover) .art circle { stroke: var(--cv-accent); transition: stroke 0.2s; }
+:global(a:hover) .accentFill { animation-duration: 1.2s; fill-opacity: 0.4; }
+@keyframes coverFlow { to { stroke-dashoffset: -26; } }
+@keyframes coverPulse { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .accentLine, .accentFill { animation: none; } }

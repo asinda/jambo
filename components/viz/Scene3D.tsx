@@ -9,6 +9,8 @@ interface SceneProps {
   rx?: number;
   ry?: number;
   height?: number;
+  /** Échelle de la scène (0,82 par défaut : évite que les grandes scènes soient rognées). */
+  scale?: number;
   label: string;
   hint: string;
   resetLabel: string;
@@ -17,7 +19,7 @@ interface SceneProps {
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Scène 3D (transformations CSS, sans dépendance) : glisser pour tourner, flèches du clavier, bouton de remise à zéro. */
-export function Scene3D({ children, rx = -22, ry = -28, height = 320, label, hint, resetLabel }: SceneProps) {
+export function Scene3D({ children, rx = -22, ry = -28, height = 320, scale = 0.82, label, hint, resetLabel }: SceneProps) {
   const [rot, setRot] = useState({ x: rx, y: ry });
   const drag = useRef<{ x: number; y: number } | null>(null);
 
@@ -46,7 +48,7 @@ export function Scene3D({ children, rx = -22, ry = -28, height = 320, label, hin
     <div className={styles.sceneWrap}>
       <div
         className={styles.stage}
-        style={{ height }}
+        style={{ minHeight: height }}
         role="img"
         aria-label={`${label}. ${hint}`}
         tabIndex={0}
@@ -56,7 +58,7 @@ export function Scene3D({ children, rx = -22, ry = -28, height = 320, label, hin
         onPointerCancel={onUp}
         onKeyDown={onKey}
       >
-        <div className={styles.world} style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }}>{children}</div>
+        <div className={styles.world} style={{ transform: `scale(${scale}) rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }}>{children}</div>
       </div>
       <div className={styles.sceneBar}>
         <span>{hint}</span>

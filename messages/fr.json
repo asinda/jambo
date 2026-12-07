@@ -156,6 +156,10 @@
           "desc": "Mesurer, alerter, apprendre, et reboucler sur le plan."
         }
       }
+    },
+    "cutaway": {
+      "title": "La production, vue en coupe",
+      "here": "Couche traitée : {layer}"
     }
   },
   "courses": {
@@ -358,7 +362,22 @@
     "historyEmpty": "Aucun article consulté pour l'instant.",
     "clear": "Effacer l'historique",
     "forYou": "Pour vous",
-    "privacy": "Ces listes restent dans votre navigateur : elles ne sont pas envoyées à nos serveurs et disparaissent si vous effacez les données du site."
+    "privacy": "Ces listes restent dans votre navigateur : elles ne sont pas envoyées à nos serveurs et disparaissent si vous effacez les données du site.",
+    "tabsLabel": "Sections de Mes lectures",
+    "tabStories": "Histoires",
+    "tabSaved": "À lire plus tard",
+    "tabHistory": "Historique",
+    "storiesLead": "Les histoires qui ont marqué l'informatique, racontées par celles qui l'ont inventée. Chaque portrait se termine par ce que cela change dans notre métier.",
+    "storyRead": "Lire l'histoire →",
+    "storyBack": "← Toutes les histoires",
+    "storyMeta": "min de lecture",
+    "themes": {
+      "origines": "Origines",
+      "langages": "Langages et compilateurs",
+      "reseaux": "Réseaux et communication",
+      "fiabilite": "Fiabilité",
+      "recherche": "Recherche d'information"
+    }
   },
   "glossary": {
     "title": "Glossaire",
@@ -388,7 +407,38 @@
     "contact": "Contact",
     "newTab": "nouvel onglet",
     "ctaCourses": "Voir les cours",
-    "nameStory": "Jambo veut dire « bonjour » en swahili. J'ai voulu un blog où l'on se sent accueilli, même quand le sujet est aussi technique que la production."
+    "nameStory": "Jambo veut dire « bonjour » en swahili. J'ai voulu un blog où l'on se sent accueilli, même quand le sujet est aussi technique que la production.",
+    "jamboKicker": "À propos de Jambo",
+    "jamboTitle": "Jambo : bonjour, et bienvenue en production.",
+    "jamboLead": "Jambo veut dire « bonjour » en swahili. Ce site est né d'une envie simple : un endroit où l'on se sent accueilli, même quand le sujet est aussi technique que la production.",
+    "whyTitle": "Pourquoi ce site",
+    "whyText": "Les meilleurs apprentissages viennent des pannes. Jambo rassemble des post-mortems honnêtes, des aide-mémoire testés et les rabbit holes dans lesquels on est tombé, pour que vous n'ayez pas à le faire.",
+    "findTitle": "Ce que vous y trouvez",
+    "pillars": {
+      "blog": [
+        "Le blog",
+        "Des articles par thématique : DevOps, IA, Observabilité, Infra, Conteneurisation. Chaque article a ses bonnes pratiques et un schéma interactif."
+      ],
+      "courses": [
+        "Les cours",
+        "Des parcours pas à pas (Docker, Kubernetes, RHEL, entretiens), rangés par thématique."
+      ],
+      "reading": [
+        "Mes lectures",
+        "Vos articles à lire plus tard, et les histoires de l'informatique racontées à travers celles qui l'ont inventée."
+      ],
+      "bilingual": [
+        "Deux langues",
+        "Tout le contenu existe en français et en anglais."
+      ]
+    },
+    "rulesTitle": "Nos règles",
+    "rules": [
+      "Une commande publiée est une commande qui a un sens : on explique pourquoi, pas seulement comment.",
+      "Quand un chiffre est une illustration, c'est écrit.",
+      "Vos lectures restent dans votre navigateur : rien n'est envoyé à nos serveurs."
+    ],
+    "authorTitle": "Qui écrit ici"
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

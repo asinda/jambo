@@ -43,28 +43,44 @@ export default async function About({ params }: { params: Promise<{ locale: stri
 
   return (
     <div className={styles.page}>
-      <header className={styles.hero}>
+      <section className={styles.jambo} aria-labelledby="about-jambo">
+        <p className={styles.kicker}>{t('jamboKicker')}</p>
+        <h1 id="about-jambo" className={styles.jamboTitle}>{t('jamboTitle')}</h1>
+        <p className={styles.jamboLead}>{t('jamboLead')}</p>
+        <h2 className={styles.h2}>{t('whyTitle')}</h2>
+        <p className={styles.bodyText}>{t('whyText')}</p>
+        <h2 className={styles.h2}>{t('findTitle')}</h2>
+        <ul className={styles.pillars}>
+          {(['blog', 'courses', 'reading', 'bilingual'] as const).map(k => (
+            <li key={k}><b>{t(`pillars.${k}.0`)}</b><span>{t(`pillars.${k}.1`)}</span></li>
+          ))}
+        </ul>
+        <h2 className={styles.h2}>{t('rulesTitle')}</h2>
+        <ul className={styles.rules}>
+          {[0, 1, 2].map(i => <li key={i}>{t(`rules.${i}`)}</li>)}
+        </ul>
+        <div className={ed.heroActions}>
+          <Link href={`/${locale}/blog`} className={ed.primaryBtn}>{t('ctaBlog')}</Link>
+          <Link href={`/${locale}/cours`} className={ed.textLink}>{t('ctaCourses')}</Link>
+        </div>
+      </section>
+
+      <header className={styles.hero} aria-labelledby="about-author">
         <div>
-          <h1 className={styles.name}>Alice Sindayigaya</h1>
+          <p className={styles.kicker}>{t('authorTitle')}</p>
+          <h2 id="about-author" className={styles.name}>Alice Sindayigaya</h2>
           <p className={styles.role}>{t('role')}</p>
           <p className={styles.meta}>{t('meta')}</p>
           <div className={styles.bio}>
             {fr ? (
               <>
                 <p>Ingénieure DevOps/SRE avec 10+ ans d&apos;expérience dans des environnements critiques. Experte en Kubernetes, GCP, IaC et observabilité. Je conçois, déploie et opère des plateformes cloud bout-en-bout.</p>
-                <p>Ce blog est mon espace de partage — post-mortems honnêtes, cheatsheets pratiques, et les rabbit holes dans lesquels je suis tombée pour que tu n&apos;aies pas à le faire.</p>
               </>
             ) : (
               <>
                 <p>DevOps/SRE engineer with 10+ years of experience in critical environments. Expert in Kubernetes, GCP, IaC and observability. I design, deploy and operate cloud platforms end-to-end.</p>
-                <p>This blog is my space to share — honest post-mortems, practical cheatsheets, and the rabbit holes I fell into so you don&apos;t have to.</p>
               </>
             )}
-          </div>
-          <p className={styles.nameStory}>{t('nameStory')}</p>
-          <div className={ed.heroActions}>
-            <Link href={`/${locale}/blog`} className={ed.primaryBtn}>{t('ctaBlog')}</Link>
-            <Link href={`/${locale}/cours`} className={ed.textLink}>{t('ctaCourses')}</Link>
           </div>
         </div>
         {portrait && (

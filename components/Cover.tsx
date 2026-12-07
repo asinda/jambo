@@ -1,9 +1,21 @@
+'use client';
+
+import { useState, type PointerEvent } from 'react';
 import type { CategorySlug } from '../lib/categories';
 import styles from '../styles/Visual.module.css';
+import edit from '../styles/Editorial.module.css';
 
 /** Couverture d'article : un schéma technique par rubrique (pas d'image externe, léger, thémable). */
 export default function Cover({ category, label, fit = false }: { category: CategorySlug; label: string; fit?: boolean }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({ x: -((e.clientY - r.top) / r.height - 0.5) * 10, y: ((e.clientX - r.left) / r.width - 0.5) * 14 });
+  };
   return (
+    <div className={edit.coverTilt} onPointerMove={move} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
+      <div className={edit.coverTiltInner} style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
     <svg className={styles.cover} viewBox="0 0 400 240" role="img" aria-label={label} preserveAspectRatio={fit ? 'xMidYMid meet' : 'xMidYMid slice'}>
       <rect className={styles.coverBg} width="400" height="240" />
       <g className={styles.grid} aria-hidden="true">
@@ -14,9 +26,26 @@ export default function Cover({ category, label, fit = false }: { category: Cate
         <path d="M14 26V14h12M374 14h12v12M386 214v12h-12M26 226H14v-12" />
       </g>
       <g className={styles.art} aria-hidden="true">{MOTIFS[category]}</g>
+      <g className={styles.labels} aria-hidden="true">
+        {(LABELS[category] ?? []).map(([x, y, t]) => <text key={t} x={x} y={y} textAnchor="middle">{t}</text>)}
+      </g>
     </svg>
+      </div>
+    </div>
   );
 }
+
+const LABELS: Record<CategorySlug, [number, number, string][]> = {
+  'ia-llm': [[70, 88, 'prompt'], [155, 88, 'context'], [235, 88, 'LLM'], [310, 88, 'output'], [110, 138, 'embeddings'], [200, 138, 'RAG'], [290, 138, 'tools'], [80, 188, 'evals'], [185, 188, 'guardrails']],
+  agents: [[200, 124, 'agent'], [80, 54, 'tool'], [320, 54, 'memory'], [80, 194, 'API'], [320, 194, 'human']],
+  architecture: [[200, 65, 'API'], [200, 125, 'services'], [200, 185, 'data']],
+  api: [[200, 205, 'request ⇄ response']],
+  automatisation: [[65, 124, 'push'], [200, 74, 'build'], [200, 174, 'test'], [335, 124, 'deploy']],
+  rag: [[70, 82, 'docs'], [70, 132, 'chunks'], [70, 182, 'index'], [342, 124, 'answer']],
+  tutoriels: [[200, 70, '$ commande']],
+  transformation: [[90, 190, 'T0'], [160, 190, 'T1'], [230, 190, 'T2'], [300, 190, 'target']],
+  ops: [[120, 56, 'incident'], [320, 80, 'SLO']],
+};
 
 const MOTIFS: Record<CategorySlug, React.ReactNode> = {
   'ia-llm': (

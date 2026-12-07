@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { getCourses } from '../lib/db';
 import { getCourseTranslation } from '../lib/courseTranslations';
+import { sectionOf, type Section } from '../lib/sections';
 import styles from '../styles/Modules.module.css';
 
 /** Cours présentés comme des « modules de formation » : une barre segmentée = une leçon par segment. */
-export default async function CourseModules({ locale, limit }: { locale: string; limit?: number }) {
+export default async function CourseModules({ locale, limit, section }: { locale: string; limit?: number; section?: Section }) {
   const t = await getTranslations({ locale, namespace: 'courses' });
   const courses = getCourses({ status: 'published' })
+    .filter(c => !section || sectionOf(c.tags) === section)
     .map(c => {
       if (locale !== 'en') return c;
       const tr = getCourseTranslation(c.slug);
