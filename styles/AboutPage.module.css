@@ -37,3 +37,17 @@
 }
 
 .nameStory { margin: 0 0 1.6rem; padding: 0.8rem 1rem; max-width: 38rem; border-left: 3px solid var(--signal); background: var(--glass); font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+
+/* L'histoire de Jambo */
+.jambo { margin-bottom: 4rem; }
+.kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem; }
+.jamboTitle { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.2rem); letter-spacing: -0.04em; line-height: 1.05; color: var(--text-heading); margin: 0 0 1rem; text-wrap: balance; }
+.jamboLead { font-size: 1.2rem; line-height: 1.65; color: var(--text); max-width: 40rem; margin: 0 0 2.2rem; }
+.bodyText { font-size: 1.05rem; line-height: 1.7; max-width: 40rem; margin: 0 0 2rem; }
+.pillars { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+.pillars li { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); }
+.pillars b { color: var(--text-heading); }
+.pillars span { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
+.rules { margin: 0 0 1.8rem; padding-left: 1.2rem; max-width: 40rem; line-height: 1.7; }
+.rules li { margin-bottom: 0.4rem; }

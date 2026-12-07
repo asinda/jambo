@@ -156,6 +156,10 @@
           "desc": "Measure, alert, learn, and loop back to plan."
         }
       }
+    },
+    "cutaway": {
+      "title": "Production, in cross-section",
+      "here": "Layer covered: {layer}"
     }
   },
   "courses": {
@@ -358,7 +362,22 @@
     "historyEmpty": "No posts viewed yet.",
     "clear": "Clear history",
     "forYou": "For you",
-    "privacy": "These lists stay in your browser: they are not sent to our servers and disappear if you clear site data."
+    "privacy": "These lists stay in your browser: they are not sent to our servers and disappear if you clear site data.",
+    "tabsLabel": "My reading sections",
+    "tabStories": "Stories",
+    "tabSaved": "Read later",
+    "tabHistory": "History",
+    "storiesLead": "The stories that shaped computing, told through the women who invented it. Each portrait ends with what it changes in our work today.",
+    "storyRead": "Read the story →",
+    "storyBack": "← All stories",
+    "storyMeta": "min read",
+    "themes": {
+      "origines": "Origins",
+      "langages": "Languages and compilers",
+      "reseaux": "Networks and communication",
+      "fiabilite": "Reliability",
+      "recherche": "Information retrieval"
+    }
   },
   "glossary": {
     "title": "Glossary",
@@ -388,7 +407,38 @@
     "contact": "Contact",
     "newTab": "new tab",
     "ctaCourses": "See the courses",
-    "nameStory": "Jambo means “hello” in Swahili. I wanted a blog where you feel welcome, even when the subject is as technical as production."
+    "nameStory": "Jambo means “hello” in Swahili. I wanted a blog where you feel welcome, even when the subject is as technical as production.",
+    "jamboKicker": "About Jambo",
+    "jamboTitle": "Jambo: hello, and welcome to production.",
+    "jamboLead": "Jambo means “hello” in Swahili. This site started from a simple wish: a place where you feel welcome, even when the subject is as technical as production.",
+    "whyTitle": "Why this site",
+    "whyText": "The best lessons come from outages. Jambo gathers honest post-mortems, tested cheat sheets and the rabbit holes we fell into, so you don't have to.",
+    "findTitle": "What you will find here",
+    "pillars": {
+      "blog": [
+        "The blog",
+        "Articles by topic: DevOps, AI, Observability, Infra, Containers. Each article has its best practices and an interactive diagram."
+      ],
+      "courses": [
+        "The courses",
+        "Step-by-step tracks (Docker, Kubernetes, RHEL, interviews), sorted by topic."
+      ],
+      "reading": [
+        "My reading",
+        "Your read-later articles, and the stories of computing told through the women who invented it."
+      ],
+      "bilingual": [
+        "Two languages",
+        "All the content exists in French and English."
+      ]
+    },
+    "rulesTitle": "Our rules",
+    "rules": [
+      "A published command is one that makes sense: we explain why, not only how.",
+      "When a number is an illustration, it says so.",
+      "Your reading stays in your browser: nothing is sent to our servers."
+    ],
+    "authorTitle": "Who writes here"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

@@ -12,6 +12,7 @@ import JsonLd from '../../../../components/JsonLd';
 import NewsletterForm from '../../../../components/NewsletterForm';
 import { getLocalizedPosts } from '../../../../lib/localized-posts';
 import { relatedPosts, categoriesOf } from '../../../../lib/categories';
+import CutawayLayer from '../../../../components/CutawayLayer';
 import AuthorBox from '../../../../components/AuthorBox';
 import FollowPrompt from '../../../../components/FollowPrompt';
 import Cover from '../../../../components/Cover';
@@ -140,6 +141,7 @@ export default async function BlogPost(
             </div>
             <h1 className={styles.title}>{displayTitle}</h1>
             <p className={styles.excerpt}>{displayExcerpt}</p>
+            <CutawayLayer tags={post.tags} locale={locale} />
             <div className={edit.articleActions}><SaveButton slug={slug} /></div>
             <div className={edit.articleCover}><Cover category={categories[0]} label={tCat(`${categories[0]}.name`)} /></div>
             <details className={edit.mobileToc}>

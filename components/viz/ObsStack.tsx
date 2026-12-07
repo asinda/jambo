@@ -14,6 +14,7 @@ const TRACES_GB_DAY = 8; // traces échantillonnées par jour
 const SCAN_GB_PER_S = 2; // débit de scan des logs (requête LogQL)
 
 const fmtSeries = (n: number) => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)} M` : n >= 1e3 ? `${Math.round(n / 1e3)} k` : `${n}`);
+const fmtRam = (gb: number, fr: boolean) => (gb < 1 ? `${Math.max(1, Math.round(gb * 1000 / 10) * 10)} ${fr ? 'Mo' : 'MB'}` : `${+gb.toFixed(1)} ${fr ? 'Go' : 'GB'}`);
 const fmtGB = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)} To` : `${Math.round(n)} Go`);
 
 /** Pile 3D métriques / logs / traces : cardinalité des labels, rétention et filtrage des requêtes. */
@@ -72,8 +73,8 @@ export default function ObsStack({ locale }: { locale: Locale }) {
         <span data-tone={tone}>
           {tr(
             locale,
-            `Prometheus ~${+ramGB.toFixed(1)} Go de RAM · requête ~${+promQuerySec.toFixed(1)} s · Loki ~${+logQuerySec.toFixed(1)} s · stockage ~${fmtGB(totalGB)}`,
-            `Prometheus ~${+ramGB.toFixed(1)} GB RAM · query ~${+promQuerySec.toFixed(1)} s · Loki ~${+logQuerySec.toFixed(1)} s · storage ~${fmtGB(totalGB)}`
+            `Prometheus ~${fmtRam(ramGB, true)} de RAM · requête ~${+promQuerySec.toFixed(1)} s · Loki ~${+logQuerySec.toFixed(1)} s · stockage ~${fmtGB(totalGB)}`,
+            `Prometheus ~${fmtRam(ramGB, false)} RAM · query ~${+promQuerySec.toFixed(1)} s · Loki ~${+logQuerySec.toFixed(1)} s · storage ~${fmtGB(totalGB)}`
           )}
         </span>
       }

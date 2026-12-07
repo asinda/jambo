@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getLocalizedPosts } from '../../../lib/localized-posts';
 import { SITE_NAME } from '../../../lib/site';
 import { kindOf } from '../../../lib/severity';
 import { SECTIONS, isSection, sectionOf, inSection, type Section } from '../../../lib/sections';
+import TabNav from '../../../components/TabNav';
 import DevopsLoop from '../../../components/DevopsLoop';
 import TopicExplorer, { type ExplorerPost } from '../../../components/TopicExplorer';
 import ed from '../../../styles/Editorial.module.css';
@@ -39,13 +39,10 @@ export default async function BlogIndex({ params, searchParams }: { params: Prom
         <h1 className={ed.pageTitle}>{t('title')}</h1>
         <p className={ed.pageLead}>{t('subtitle')}</p>
       </header>
-      <nav className={ed.docTabs} aria-label={t('tabsLabel')}>
-        {tabs.map(k => (
-          <Link key={k} href={`/${locale}/blog?section=${k}`} className={ed.docTab} aria-current={k === active ? 'page' : undefined}>
-            {t(`sections.${k}.name`)} <span className={ed.docTabN}>{count(k)}</span>
-          </Link>
-        ))}
-      </nav>
+      <TabNav
+        label={t('tabsLabel')}
+        tabs={tabs.map(k => ({ href: `/${locale}/blog?section=${k}`, label: t(`sections.${k}.name`), count: count(k), active: k === active }))}
+      />
       <p className={ed.docDesc}>{t(`sections.${active}.desc`)}</p>
       {active === 'devops' && <DevopsLoop locale={locale} counts={{ devops: count('devops'), conteneurisation: count('conteneurisation'), infra: count('infra'), observabilite: count('observabilite') }} />}
       <TopicExplorer key={active} posts={posts} locale={locale} limit={8} compact initialTopic={topic} />

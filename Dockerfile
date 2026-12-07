@@ -44,6 +44,8 @@ COPY --from=builder /app/.next/static ./.next/static
 
 # Static blog posts (baked into the image; add new .md files and rebuild)
 COPY --from=builder /app/posts ./posts
+# Histoires de l'informatique (Markdown, lues à l'exécution)
+COPY --from=builder /app/stories ./stories
 
 # Seed data — copied to /app/data on first boot if the volume is empty
 COPY --from=builder /app/data ./data-seed

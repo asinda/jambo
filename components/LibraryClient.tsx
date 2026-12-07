@@ -9,7 +9,7 @@ import styles from '../styles/Cards.module.css';
 import ed from '../styles/Editorial.module.css';
 
 /** Favoris, historique et suggestions : tout vient du navigateur du visiteur, rien n'est envoyé au serveur. */
-export default function LibraryClient({ posts, locale }: { posts: CardPost[]; locale: string }) {
+export default function LibraryClient({ posts, locale, view }: { posts: CardPost[]; locale: string; view: 'saved' | 'history' }) {
   const t = useTranslations('library');
   const saved = parse(useSyncExternalStore(subscribe, savedSnapshot, serverSnapshot));
   const history = parse(useSyncExternalStore(subscribe, historySnapshot, serverSnapshot));
@@ -42,9 +42,9 @@ export default function LibraryClient({ posts, locale }: { posts: CardPost[]; lo
 
   return (
     <>
-      {section(t('saved'), savedPosts, t('savedEmpty'))}
-      {suggestions.length > 0 && section(t('forYou'), suggestions, '')}
-      {section(t('history'), historyPosts, t('historyEmpty'),
+      {view === 'saved' && section(t('saved'), savedPosts, t('savedEmpty'))}
+      {view === 'saved' && suggestions.length > 0 && section(t('forYou'), suggestions, '')}
+      {view === 'history' && section(t('history'), historyPosts, t('historyEmpty'),
         historyPosts.length > 0 && <button type="button" className={ed.secondaryBtn} onClick={clearHistory}>{t('clear')}</button>)}
       <p className={ed.privacyNote}>{t('privacy')}</p>
     </>

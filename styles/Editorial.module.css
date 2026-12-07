@@ -340,10 +340,10 @@
 
 /* Orbite : un point suit l'anneau extérieur, un autre l'anneau intérieur */
 .orbit { position: absolute; right: 0; top: 1.2rem; width: 360px; height: 360px; pointer-events: none; }
-.orbit i { position: absolute; inset: 0; border-radius: 50%; animation: orbit 46s linear infinite; }
-.orbit i::after { content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 16%, transparent); }
+.orbit i { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--signal) 35%, transparent); animation: orbit 46s linear infinite; }
+.orbit i::after { content: ''; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 16%, transparent); }
 .orbit i:nth-child(2) { inset: 84px; animation-duration: 28s; animation-direction: reverse; }
-.orbit i:nth-child(2)::after { width: 7px; height: 7px; margin-left: -3.5px; top: -3.5px; background: var(--text-heading); box-shadow: none; }
+.orbit i:nth-child(2)::after { width: 11px; height: 11px; margin-left: -5.5px; top: -6px; background: var(--text-heading); box-shadow: none; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @media (max-width: 1000px) { .orbit { display: none; } }
 @media (prefers-reduced-motion: reduce) { .orbit i { animation: none; } }
@@ -388,3 +388,29 @@
 .loopSteps li span { color: var(--text-muted); }
 .loopSteps li em { font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
 .loopSteps li a { font-size: 0.82rem; color: var(--accent); }
+
+/* Couvertures interactives */
+.coverTilt { width: 100%; height: 100%; perspective: 700px; }
+.coverTiltInner { width: 100%; height: 100%; transition: transform 0.15s ease-out; transform-style: preserve-3d; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .coverTiltInner { transition: none; } }
+
+/* Histoires de l'informatique (Mes lectures) */
+.storyGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+.storyCard { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s; }
+.storyCard:hover, .storyCard:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.storyTheme { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.storyName { font-size: 1.15rem; font-weight: 650; color: var(--text-heading); line-height: 1.25; }
+.storyYears { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+.storyRole { line-height: 1.5; flex: 1; }
+.storyGo { margin-top: 0.4rem; font-size: 0.82rem; color: var(--accent); }
+.storyRoleLine { margin: 0.5rem 0 0; font-weight: 600; color: var(--text-heading); }
+@media (prefers-reduced-motion: reduce) { .storyCard { transition: none; } }
+
+/* La production vue en coupe : situer un article dans la pile */
+.cutaway { margin: 1rem 0 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); width: fit-content; min-width: 14rem; }
+.cutawayTitle { margin: 0 0 0.4rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.cutawayStack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.cutawayStack a { display: block; padding: 0.14rem 0.6rem; border-radius: 3px; background: var(--bg-hover); color: var(--text-muted); font-size: 0.76rem; line-height: 1.4; text-decoration: none; border-left: 3px solid transparent; }
+.cutawayStack a:hover, .cutawayStack a:focus-visible { color: var(--text-heading); }
+.cutawayStack li[data-active='true'] a { background: var(--accent); color: var(--on-signal); font-weight: 650; border-left-color: var(--text-heading); }
+.cutawayNote { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
